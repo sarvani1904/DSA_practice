@@ -7,7 +7,7 @@ def lcm(a,b):
          return i     
        i+=1
 
-print(lcm(12,16))
+# print(lcm(12,16))
 #lcm least num pos that is divisible by two or more nums perfectly
 #lcm lies between max of num and product of nums
 #3 important!!! break after the first number for which the condition satisfies to get least num:lcm
@@ -26,7 +26,7 @@ def gcd(a,b):
             return n
         n-=1
 
-print(gcd(10,11))
+# print(gcd(10,11))
 
 
 #3
@@ -38,7 +38,7 @@ def dec_to_bin(n):
         n = n // 2
     return binary
 
-print(dec_to_bin(10))
+# print(dec_to_bin(10))
 
 
 #4
@@ -52,7 +52,7 @@ def bin_to_dec(n):
         n = n // 10
     return decimal
 
-print(bin_to_dec(1010))
+# print(bin_to_dec(1010))
 
 
 #5
@@ -77,7 +77,7 @@ print(remove_duplicates(arr))
 #for right rotation start from last index and swap till first index
 #repeat the process k times
 
-def rotate(arr, k):
+def k_rotations(arr, k):
     n = len(arr)
     k = k % n
 
@@ -90,7 +90,7 @@ def rotate(arr, k):
     return arr
 
 arr = [1, 2, 3, 4, 5]
-print("rot",rotate(arr, 2))
+print("rot",k_rotations(arr, 2))
 
 #7
 #pascal's triangle using single list
@@ -108,7 +108,30 @@ def pascal(n):
         temp.append(1)
         arr = temp
 
-pascal(5)
+# pascal(5)
+
+#using two pointers l=left whiach has start index=0 and r is right end index=length-1
+def is_pal(s):
+    n=len(s)
+    l=0
+    r=n-1
+    while(l<r):
+        if(s[l]!=s[r]):
+            return False
+        l+=1
+        r-=1
+    return True    
+
+print(is_pal("hello"))
+
+def print_substrings(s):
+    for i in range(len(s)):
+        sub=""
+        for j in range(i,len(s)):
+            sub+=s[j]
+            print(sub)
+print_substrings("cat")           
+
 
 def max_substring_without_dup(s):
     max_len=0
@@ -132,10 +155,11 @@ def max_palindromic_substring(s):
         sub=""
         for j in range(i,len(s)):
             sub=sub+s[j]
-            if(sub==sub[::-1]):
+            if(is_pal(sub)):
                if(len(sub)>len(longest)):
                   longest=sub    
     return longest     
     
 print(max_palindromic_substring("bbccdcaabb"))  
+
 
