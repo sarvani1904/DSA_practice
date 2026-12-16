@@ -122,7 +122,7 @@ def is_pal(s):
         r-=1
     return True    
 
-print(is_pal("hello"))
+# print(is_pal("hello"))
 
 def print_substrings(s):
     for i in range(len(s)):
@@ -130,7 +130,7 @@ def print_substrings(s):
         for j in range(i,len(s)):
             sub+=s[j]
             print(sub)
-print_substrings("cat")           
+# print_substrings("cat")           
 
 
 def max_substring_without_dup(s):
@@ -160,6 +160,65 @@ def max_palindromic_substring(s):
                   longest=sub    
     return longest     
     
-print(max_palindromic_substring("bbccdcaabb"))  
+# print(max_palindromic_substring("bbccdcaabb"))  
+
+def move_zeroes_to_end_nSpace(arr):
+    new_ar=[]
+    i=0
+    n=len(arr)
+    while(i<n):
+        if(arr[i]!=0):
+            new_ar.append(arr[i])
+        i+=1    
+
+    j=0
+    while(j<=(n-len(new_ar))):
+        new_ar.append(0)
+        j+=1
+    return new_ar
+
+print(move_zeroes_to_end_nSpace([0,3,0,3,0,8,0]))      
+
+def move_zeroes_to_end_time_nSquare(arr):
+    n=len(arr)
+    i=0
+    while(i<n):
+        if(arr[i]==0):
+            j=i+1
+            while(j<n):
+                if(arr[j]!=0):
+                   arr[i],arr[j]=arr[j],arr[i]
+                   break
+                j+=1
+        i+=1
+    return arr    
+
+print(move_zeroes_to_end_time_nSquare([3,0,0,7,8,0,1]))
+
+def move_zeroes_to_end_TwoPointers(arr):
+    n=len(arr)
+    i=0
+    while(i<n and arr[i]!=0):
+        i+=1
+    j=i+1
+    while(j<n and arr[j]==0):
+        j+=1
+
+    while(j<n):
+        temp=arr[i]
+        arr[i]=arr[j]
+        arr[j]=temp
+
+        while(i<n and arr[i]!=0):
+                i+=1
+        while(j<n and arr[j]==0):
+            j+=1
+    return arr
+
+print(move_zeroes_to_end_TwoPointers([3,0,0,7,8,0,9,0]))
+
+
+
+
 
 
