@@ -217,8 +217,28 @@ def move_zeroes_to_end_TwoPointers(arr):
 
 print(move_zeroes_to_end_TwoPointers([3,0,0,7,8,0,9,0]))
 
+def trapping_rain(arr):
+    i=0
+    ans=0
+    n=len(arr)
+    while(i<n):
+        lm=arr[i]
+        j=i-1
+        while(j>=0):
+            lm=max(lm,arr[j])
+            j-=1
+        rm=arr[i]
+        j=i+1
+        while(j<n):
+            rm=max(rm,arr[j])
+            j+=1
+        ans+=min(lm,rm)-arr[i]
+        i+=1
+    return ans
+print(trapping_rain([3,4,7,6,5,4,2,6]))
 
 
-
+    
+            
 
 
