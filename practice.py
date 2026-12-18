@@ -235,7 +235,28 @@ def trapping_rain(arr):
         ans+=min(lm,rm)-arr[i]
         i+=1
     return ans
-print(trapping_rain([3,4,7,6,5,4,2,6]))
+# print(trapping_rain([3,4,7,6,5,4,2,6])) 
+
+def binary_search(arr,target):
+    low=0
+    high=len(arr)-1
+    
+    while(low<=high):
+        mid=(low+high)//2
+        if(target>arr[mid]):
+            low=mid+1
+        elif(target<arr[mid]):
+            high=mid-1
+        else:
+            return mid
+
+    return -1
+print(binary_search([1,3,5,7,8,11,17,50,78],7))
+
+
+
+
+
 
 
     
